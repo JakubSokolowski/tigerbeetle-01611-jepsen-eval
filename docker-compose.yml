@@ -14,7 +14,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1600M
+          memory: 2200M
           cpus: "0.5"
           pids: 64
     healthcheck:
@@ -38,7 +38,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1600M
+          memory: 2200M
           cpus: "0.5"
           pids: 64
     healthcheck:
@@ -62,7 +62,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1600M
+          memory: 2200M
           cpus: "0.5"
           pids: 64
     healthcheck:
