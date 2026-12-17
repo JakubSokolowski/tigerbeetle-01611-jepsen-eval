@@ -1,0 +1,112 @@
+name: tigerbeetle-01611-jepsen-eval
+
+services:
+  tb0:
+    build:
+      context: ./tb
+      dockerfile: Dockerfile
+    environment:
+      TB_REPLICA: "0"
+    ports:
+      - "3000"
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+          pids: 64
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3000"]
+      interval: 250ms
+      timeout: 2s
+      retries: 80
+    labels:
+      savescum.faults.assert_graceful_shutdown: "false"
+
+  tb1:
+    build:
+      context: ./tb
+      dockerfile: Dockerfile
+    environment:
+      TB_REPLICA: "1"
+    ports:
+      - "3000"
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+          pids: 64
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3000"]
+      interval: 250ms
+      timeout: 2s
+      retries: 80
+    labels:
+      savescum.faults.assert_graceful_shutdown: "false"
+
+  tb2:
+    build:
+      context: ./tb
+      dockerfile: Dockerfile
+    environment:
+      TB_REPLICA: "2"
+    ports:
+      - "3000"
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+          pids: 64
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 3000"]
+      interval: 250ms
+      timeout: 2s
+      retries: 80
+    labels:
+      savescum.faults.assert_graceful_shutdown: "false"
+
+  driver:
+    build:
+      context: ./driver
+      dockerfile: Dockerfile
+    environment:
+      TB_HOSTS: "tb0,tb1,tb2"
+      TB_PORT: "3000"
+    depends_on:
+      tb0:
+        condition: service_started
+      tb1:
+        condition: service_started
+      tb2:
+        condition: service_started
+    networks:
+      - default
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
+          pids: 128
+    labels:
+      savescum.role: driver
+      savescum.setup_complete: manual
+      savescum.faults.target: "false"
+      savescum.faults.initial_delay_ms: "250"
+      savescum.faults.min_interval_ms: "400"
+      savescum.faults.max_interval_ms: "1400"
+      savescum.faults.restart_delay_ms: "150"
+      savescum.faults.sigterm_grace_ms: "1500"
+      savescum.faults.clock_jump_min_ms: "2000"
+      savescum.faults.clock_jump_max_ms: "15000"
+      savescum.faults.swarm: "true"
+
+networks:
+  default: {}
