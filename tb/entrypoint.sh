@@ -43,6 +43,6 @@ fi
 echo "tb${REPLICA}: starting TigerBeetle 0.16.11 addresses=${ADDRS}"
 exec /usr/local/bin/tigerbeetle start \
   --development \
-  --cache-grid=16MiB \
+  --cache-grid=64MiB \
   --addresses="${ADDRS}" \
   "$DATA_FILE"
