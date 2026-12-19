@@ -7,7 +7,7 @@ import {
   TransferFlags,
   createClient,
 } from "tigerbeetle-node";
-import * as sdk from "./sdk/index.js";
+import * as sdk from "@jakubsokolowski/savescum";
 
 const REPLICA_HOSTS = (process.env.TB_HOSTS ?? "tb0,tb1,tb2")
   .split(",")
